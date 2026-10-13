@@ -1,13 +1,18 @@
 {
 	"name": "@marianmeres/page-fetcher",
-	"version": "0.4.0",
+	"version": "0.5.0",
 	"exports": {
 		".": "./src/mod.ts",
 		"./adapters": "./src/adapters.ts",
 		"./cache": "./src/cache.ts"
 	},
 	"publish": {
-		"exclude": [".*", "tests/**", "example/**", "scripts/gen-example-*.ts"]
+		"exclude": [
+			".*",
+			"tests/**",
+			"example/**",
+			"scripts/gen-example-*.ts"
+		]
 	},
 	"tasks": {
 		"test": "deno test --allow-net=127.0.0.1 --ignore=tests/browser,tests/mcp tests/",
@@ -41,12 +46,18 @@
 		"@std/path": "jsr:@std/path@^1.1.6",
 		"@std/testing": "jsr:@std/testing@^1.0.21"
 	},
-	"exclude": ["example/dist"],
+	"exclude": [
+		"example/dist"
+	],
 	"minimumDependencyAge": {
-		"exclude": ["jsr:@marianmeres/*"]
+		"exclude": [
+			"jsr:@marianmeres/*"
+		]
 	},
 	"lint": {
-		"exclude": ["mcp.ts"]
+		"exclude": [
+			"mcp.ts"
+		]
 	},
 	"fmt": {
 		"useTabs": true,
