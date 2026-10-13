@@ -7,12 +7,7 @@
 		"./cache": "./src/cache.ts"
 	},
 	"publish": {
-		"exclude": [
-			".*",
-			"tests/**",
-			"example/**",
-			"scripts/gen-example-*.ts"
-		]
+		"exclude": [".*", "tests/**", "example/**", "scripts/gen-example-*.ts"]
 	},
 	"tasks": {
 		"test": "deno test --allow-net=127.0.0.1 --ignore=tests/browser,tests/mcp tests/",
@@ -28,7 +23,7 @@
 		"example:dev": "deno task example:version && deno run -A jsr:@marianmeres/deno-build --root example/src --entry main.ts --outdir example/dist --watch --watch-dir example/src",
 		"npm:build": "deno run -A scripts/build-npm.ts",
 		"npm:publish": "deno run -A scripts/build-npm.ts && cd ./.npm-dist && npm publish --access=public",
-		"release": "deno run -A jsr:@marianmeres/release",
+		"release": "deno run -A jsr:@marianmeres/release@^2.1.0 --before-commit \"deno task example:build\"",
 		"publish": "deno publish && deno task npm:publish",
 		"rp": "deno task release -y && deno task publish",
 		"rpm": "deno task release minor -y && deno task publish"
@@ -37,22 +32,21 @@
 		"@marianmeres/page-fetcher": "./src/mod.ts",
 		"@marianmeres/page-fetcher/adapters": "./src/adapters.ts",
 		"@marianmeres/page-fetcher/cache": "./src/cache.ts",
-		"@marianmeres/clog": "jsr:@marianmeres/clog@^3.21.0",
-		"@marianmeres/design-tokens": "jsr:@marianmeres/design-tokens@^1.17.0",
-		"@marianmeres/vanilla": "jsr:@marianmeres/vanilla@^1.8.0",
+		"@marianmeres/clog": "jsr:@marianmeres/clog@^3.23.0",
+		"@marianmeres/design-tokens": "jsr:@marianmeres/design-tokens@^1.20.0",
+		"@marianmeres/vanilla": "jsr:@marianmeres/vanilla@^1.10.0",
 		"@marianmeres/npmbuild": "jsr:@marianmeres/npmbuild@^1.16.0",
 		"@std/assert": "jsr:@std/assert@^1.0.19",
 		"@std/fs": "jsr:@std/fs@^1.0.24",
 		"@std/path": "jsr:@std/path@^1.1.6",
-		"@std/testing": "jsr:@std/testing@^1.0.18"
+		"@std/testing": "jsr:@std/testing@^1.0.21"
 	},
-	"exclude": [
-		"example/dist"
-	],
+	"exclude": ["example/dist"],
+	"minimumDependencyAge": {
+		"exclude": ["jsr:@marianmeres/*"]
+	},
 	"lint": {
-		"exclude": [
-			"mcp.ts"
-		]
+		"exclude": ["mcp.ts"]
 	},
 	"fmt": {
 		"useTabs": true,
