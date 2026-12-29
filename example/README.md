@@ -60,12 +60,12 @@ where a real `fetch` behaves like a real `fetch`. It exposes:
 
 ## How it is built
 
-- [`@marianmeres/vanilla`](https://jsr.io/@marianmeres/vanilla) — `observable` state,
+- [`@marianmeres/vanilla`](https://github.com/marianmeres/vanilla) — `observable` state,
   markup in `<template>`s (`fromTemplate` / `refs`), one delegated listener tree.
-- [`@marianmeres/design-tokens`](https://jsr.io/@marianmeres/design-tokens) — `theme.css`
+- [`@marianmeres/design-tokens`](https://github.com/marianmeres/design-tokens) — `theme.css`
   is generated (`deno task example:theme`) with the Bootstrap Reboot bridge that
   `reboot.css` consumes. Light/dark follows `:root.dark`.
-- [`@marianmeres/deno-build`](https://jsr.io/@marianmeres/deno-build) — bundles
+- [`@marianmeres/deno-build`](https://github.com/marianmeres/deno-build) — bundles
   `src/main.ts` into `dist/bundle.js`; no node_modules, no build config.
 
 `src/version.generated.ts` is generated too (gitignored) — `deno task example:build`
